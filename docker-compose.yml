@@ -1,0 +1,132 @@
+version: '3.8'
+
+services:
+  # API Service
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+    container_name: stock-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DB_HOST=oracle
+      - DB_PORT=1521
+      - DB_SERVICE=FREEPDB1
+      - DB_USER=stock_user
+      - DB_PASSWORD=stock_password
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - JWT_SECRET=development-jwt-secret-key-change-in-production
+      - JWT_EXPIRES_IN=1d
+    depends_on:
+      oracle:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - stock-network
+    restart: unless-stopped
+
+  # Web Frontend
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:3000/api/v1
+    container_name: stock-web
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+    networks:
+      - stock-network
+    restart: unless-stopped
+
+  # Analytics Service
+  analytics:
+    build:
+      context: .
+      dockerfile: infra/docker/analytics.Dockerfile
+    container_name: stock-analytics
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=development
+      - DEBUG=true
+      - DB_HOST=oracle
+      - DB_PORT=1521
+      - DB_SERVICE=FREEPDB1
+      - DB_USER=stock_user
+      - DB_PASSWORD=stock_password
+      - REDIS_URL=redis://redis:6379/1
+      - JWT_SECRET=development-jwt-secret-key-change-in-production
+    depends_on:
+      oracle:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - stock-network
+    restart: unless-stopped
+
+  # Oracle Database (using Oracle XE free)
+  oracle:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: stock-oracle
+    ports:
+      - "1521:1521"
+    environment:
+      - ORACLE_PWD=OraclePassword123
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./infra/scripts/init-db.sql:/opt/oracle/scripts/startup/init-db.sql
+    healthcheck:
+      test: ["CMD", "sqlplus", "-L", "sys/OraclePassword123@//localhost:1521/FREEPDB1 as sysdba", "@/dev/null"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+    networks:
+      - stock-network
+    restart: unless-stopped
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: stock-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - stock-network
+    restart: unless-stopped
+
+  # Adminer (Database management UI)
+  adminer:
+    image: adminer
+    container_name: stock-adminer
+    ports:
+      - "8080:8080"
+    networks:
+      - stock-network
+    restart: unless-stopped
+    profiles:
+      - tools
+
+networks:
+  stock-network:
+    driver: bridge
+
+volumes:
+  oracle-data:
+  redis-data:
