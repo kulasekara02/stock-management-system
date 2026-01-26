@@ -1,0 +1,86 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.pnpm-store/
+
+# Environment files (NEVER commit these!)
+.env
+.env.local
+.env.development
+.env.staging
+.env.production
+*.env
+
+# Build outputs
+dist/
+build/
+*.js.map
+*.d.ts
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test coverage
+coverage/
+.nyc_output/
+htmlcov/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Uploads
+uploads/
+!uploads/.gitkeep
+
+# Reports (generated)
+reports/
+*.pdf
+*.xlsx
+!docs/*.pdf
+
+# Oracle
+*.dmp
+*.ora
+
+# Secrets (CRITICAL - never commit)
+*.pem
+*.key
+*.crt
+*.p12
+credentials.json
+secrets.json
+
+# Docker
+.docker/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Python virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Playwright
+test-results/
+playwright-report/
