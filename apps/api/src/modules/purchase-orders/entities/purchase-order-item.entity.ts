@@ -46,6 +46,6 @@ export class PurchaseOrderItem {
   @Column({ name: 'total_price', type: 'decimal', precision: 15, scale: 2 })
   totalPrice: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   notes: string | null;
 }

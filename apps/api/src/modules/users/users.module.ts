@@ -6,9 +6,10 @@ import { UsersService } from './users.service';
 import { User } from './entities/user.entity';
 import { Role } from './entities/role.entity';
 import { Permission } from './entities/permission.entity';
+import { UserWarehouse } from './entities/user-warehouse.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User, Role, Permission])],
+  imports: [TypeOrmModule.forFeature([User, Role, Permission, UserWarehouse])],
   controllers: [UsersController],
   providers: [UsersService],
   exports: [UsersService],

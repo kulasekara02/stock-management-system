@@ -17,10 +17,10 @@ export class Category {
   @Column({ length: 100 })
   name: string;
 
-  @Column({ type: 'varchar', length: 255, nullable: true })
+  @Column({ type: 'varchar2', length: 255, nullable: true })
   description: string | null;
 
-  @Column({ name: 'parent_id', nullable: true })
+  @Column({ name: 'parent_id', type: 'varchar2', length: 36, nullable: true })
   parentId: string | null;
 
   @ManyToOne(() => Category, (category) => category.children, { nullable: true })

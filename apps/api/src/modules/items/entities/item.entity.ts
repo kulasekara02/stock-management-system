@@ -19,16 +19,16 @@ export class Item {
   @Column({ unique: true, length: 50 })
   sku: string;
 
-  @Column({ unique: true, length: 50, nullable: true })
+  @Column({ type: 'varchar2', unique: true, length: 50, nullable: true })
   barcode: string | null;
 
   @Column({ length: 200 })
   name: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   description: string | null;
 
-  @Column({ name: 'category_id', nullable: true })
+  @Column({ name: 'category_id', type: 'varchar2', length: 36, nullable: true })
   categoryId: string | null;
 
   @ManyToOne(() => Category, { eager: false })
@@ -68,7 +68,7 @@ export class Item {
   @Column({ name: 'is_active', default: true })
   isActive: boolean;
 
-  @Column({ name: 'image_url', length: 500, nullable: true })
+  @Column({ name: 'image_url', type: 'varchar2', length: 500, nullable: true })
   imageUrl: string | null;
 
   @CreateDateColumn({ name: 'created_at' })

@@ -18,7 +18,7 @@ export class Role {
   @Column({ unique: true, length: 50 })
   name: string;
 
-  @Column({ type: 'varchar', length: 255, nullable: true })
+  @Column({ type: 'varchar2', length: 255, nullable: true })
   description: string | null;
 
   @Column({ name: 'is_system', default: false })

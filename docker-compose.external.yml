@@ -1,0 +1,99 @@
+# Docker Compose for Stock Management System with External Oracle Database
+# Usage: docker compose -f docker-compose.external.yml up --build
+
+services:
+  # API Service (NestJS Backend)
+  api:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+    container_name: stock-api
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_SERVICE_NAME=${DB_SERVICE_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN}
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - stock-network
+    restart: unless-stopped
+
+  # Web Frontend (React + Vite)
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        - VITE_API_URL=/api/v1
+    container_name: stock-web
+    ports:
+      - "5180:80"
+    depends_on:
+      - api
+    networks:
+      - stock-network
+    restart: unless-stopped
+
+  # Analytics Service (Python FastAPI)
+  analytics:
+    build:
+      context: .
+      dockerfile: infra/docker/analytics.Dockerfile
+    container_name: stock-analytics
+    ports:
+      - "9000:8000"
+    env_file:
+      - .env
+    environment:
+      - APP_ENV=development
+      - DEBUG=true
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_SERVICE_NAME=${DB_SERVICE_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - REDIS_URL=redis://redis:6379/1
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - stock-network
+    restart: unless-stopped
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: stock-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - stock-network
+    restart: unless-stopped
+
+networks:
+  stock-network:
+    driver: bridge
+
+volumes:
+  redis-data:

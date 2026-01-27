@@ -9,16 +9,16 @@ export class Notification {
   @Column({ name: 'user_id' })
   userId: string;
 
-  @Column({ type: 'varchar', length: 30 })
+  @Column({ type: 'varchar2', length: 30 })
   type: NotificationType;
 
   @Column({ length: 200 })
   title: string;
 
-  @Column({ type: 'text' })
+  @Column({ type: 'clob' })
   message: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   data: Record<string, unknown> | null;
 
   @Column({ name: 'is_read', default: false })

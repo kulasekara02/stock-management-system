@@ -37,10 +37,10 @@ export class StockMovement {
   @JoinColumn({ name: 'warehouse_id' })
   warehouse: Warehouse;
 
-  @Column({ type: 'varchar', length: 30 })
+  @Column({ type: 'varchar2', length: 30 })
   type: StockMovementType;
 
-  @Column({ type: 'varchar', length: 10 })
+  @Column({ type: 'varchar2', length: 10 })
   direction: StockMovementDirection;
 
   @Column({ type: 'decimal', precision: 15, scale: 4 })
@@ -52,36 +52,36 @@ export class StockMovement {
   @Column({ name: 'total_cost', type: 'decimal', precision: 15, scale: 2, default: 0 })
   totalCost: number;
 
-  @Column({ name: 'batch_number', type: 'varchar', length: 50, nullable: true })
+  @Column({ name: 'batch_number', type: 'varchar2', length: 50, nullable: true })
   batchNumber: string | null;
 
-  @Column({ name: 'reference_type', type: 'varchar', length: 30, nullable: true })
+  @Column({ name: 'reference_type', type: 'varchar2', length: 30, nullable: true })
   referenceType: StockMovementReferenceType | null;
 
-  @Column({ name: 'reference_id', nullable: true })
+  @Column({ name: 'reference_id', type: 'varchar2', length: 36, nullable: true })
   referenceId: string | null;
 
-  @Column({ name: 'reference_number', type: 'varchar', length: 50, nullable: true })
+  @Column({ name: 'reference_number', type: 'varchar2', length: 50, nullable: true })
   referenceNumber: string | null;
 
-  @Column({ name: 'source_warehouse_id', nullable: true })
+  @Column({ name: 'source_warehouse_id', type: 'varchar2', length: 36, nullable: true })
   sourceWarehouseId: string | null;
 
   @ManyToOne(() => Warehouse)
   @JoinColumn({ name: 'source_warehouse_id' })
   sourceWarehouse: Warehouse | null;
 
-  @Column({ name: 'destination_warehouse_id', nullable: true })
+  @Column({ name: 'destination_warehouse_id', type: 'varchar2', length: 36, nullable: true })
   destinationWarehouseId: string | null;
 
   @ManyToOne(() => Warehouse)
   @JoinColumn({ name: 'destination_warehouse_id' })
   destinationWarehouse: Warehouse | null;
 
-  @Column({ type: 'varchar', length: 255, nullable: true })
+  @Column({ type: 'varchar2', length: 255, nullable: true })
   reason: string | null;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   notes: string | null;
 
   @Column({ name: 'created_by_id' })

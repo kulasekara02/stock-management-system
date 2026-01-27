@@ -18,7 +18,7 @@ export class Permission {
   @Column({ length: 20 })
   action: string;
 
-  @Column({ type: 'varchar', length: 255, nullable: true })
+  @Column({ type: 'varchar2', length: 255, nullable: true })
   description: string | null;
 
   @CreateDateColumn({ name: 'created_at' })

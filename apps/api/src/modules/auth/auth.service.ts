@@ -53,19 +53,22 @@ export class AuthService {
       email: string;
       firstName: string;
       lastName: string;
-      role: { id: string; name: string; permissions: { resource: string; action: string }[] };
+      role: { id: string; name: string; permissions: { resource: string; action: string }[] } | null;
       warehouses: { warehouseId: string }[];
     };
+
+    // Handle users without roles (default to empty permissions)
+    const role = userData.role || { id: '', name: 'User', permissions: [] };
 
     const payload: Omit<ITokenPayload, 'iat' | 'exp'> = {
       sub: userData.id,
       username: userData.username,
       email: userData.email,
-      roleId: userData.role.id,
-      roleName: userData.role.name,
-      permissions: userData.role.permissions.map(
+      roleId: role.id || '',
+      roleName: role.name,
+      permissions: role.permissions?.map(
         (p) => `${p.resource}:${p.action}`,
-      ),
+      ) || [],
       warehouseIds: userData.warehouses?.map((w) => w.warehouseId) || [],
     };
 
@@ -82,15 +85,15 @@ export class AuthService {
         email: userData.email,
         firstName: userData.firstName,
         lastName: userData.lastName,
-        roleId: userData.role.id,
+        roleId: role.id || '',
         role: {
-          id: userData.role.id,
-          name: userData.role.name,
-          permissions: userData.role.permissions.map((p) => ({
+          id: role.id || '',
+          name: role.name,
+          permissions: role.permissions?.map((p) => ({
             id: `${p.resource}:${p.action}`,
             resource: p.resource,
             action: p.action as 'create' | 'read' | 'update' | 'delete' | 'approve' | 'export',
-          })),
+          })) || [],
           isSystem: false,
           createdAt: new Date(),
           updatedAt: new Date(),

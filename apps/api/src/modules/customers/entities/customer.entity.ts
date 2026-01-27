@@ -21,34 +21,34 @@ export class Customer {
   name: string;
 
   @Column({
-    type: 'varchar',
+    type: 'varchar2',
     length: 20,
     default: 'RETAIL',
   })
   type: CustomerType;
 
-  @Column({ name: 'contact_person', type: 'varchar', length: 100, nullable: true })
+  @Column({ name: 'contact_person', type: 'varchar2', length: 100, nullable: true })
   contactPerson: string | null;
 
-  @Column({ type: 'varchar', length: 255, nullable: true })
+  @Column({ type: 'varchar2', length: 255, nullable: true })
   email: string | null;
 
-  @Column({ type: 'varchar', length: 20, nullable: true })
+  @Column({ type: 'varchar2', length: 20, nullable: true })
   phone: string | null;
 
-  @Column({ type: 'varchar', length: 255, nullable: true })
+  @Column({ type: 'varchar2', length: 255, nullable: true })
   address: string | null;
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
+  @Column({ type: 'varchar2', length: 100, nullable: true })
   city: string | null;
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
+  @Column({ type: 'varchar2', length: 100, nullable: true })
   state: string | null;
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
+  @Column({ type: 'varchar2', length: 100, nullable: true })
   country: string | null;
 
-  @Column({ name: 'postal_code', type: 'varchar', length: 20, nullable: true })
+  @Column({ name: 'postal_code', type: 'varchar2', length: 20, nullable: true })
   postalCode: string | null;
 
   @Column({ name: 'credit_limit', type: 'decimal', precision: 15, scale: 2, nullable: true })
@@ -59,16 +59,16 @@ export class Customer {
 
   @Column({
     name: 'pricing_tier',
-    type: 'varchar',
+    type: 'varchar2',
     length: 20,
     default: 'STANDARD',
   })
   pricingTier: PricingTier;
 
-  @Column({ name: 'payment_terms', type: 'varchar', length: 50, nullable: true })
+  @Column({ name: 'payment_terms', type: 'varchar2', length: 50, nullable: true })
   paymentTerms: string | null;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   notes: string | null;
 
   @Column({ name: 'is_active', default: true })

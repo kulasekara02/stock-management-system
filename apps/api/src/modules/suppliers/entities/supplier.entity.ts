@@ -18,31 +18,31 @@ export class Supplier {
   @Column({ length: 200 })
   name: string;
 
-  @Column({ name: 'contact_person', type: 'varchar', length: 100, nullable: true })
+  @Column({ name: 'contact_person', type: 'varchar2', length: 100, nullable: true })
   contactPerson: string | null;
 
-  @Column({ type: 'varchar', length: 255, nullable: true })
+  @Column({ type: 'varchar2', length: 255, nullable: true })
   email: string | null;
 
-  @Column({ type: 'varchar', length: 20, nullable: true })
+  @Column({ type: 'varchar2', length: 20, nullable: true })
   phone: string | null;
 
-  @Column({ type: 'varchar', length: 255, nullable: true })
+  @Column({ type: 'varchar2', length: 255, nullable: true })
   address: string | null;
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
+  @Column({ type: 'varchar2', length: 100, nullable: true })
   city: string | null;
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
+  @Column({ type: 'varchar2', length: 100, nullable: true })
   state: string | null;
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
+  @Column({ type: 'varchar2', length: 100, nullable: true })
   country: string | null;
 
-  @Column({ name: 'postal_code', type: 'varchar', length: 20, nullable: true })
+  @Column({ name: 'postal_code', type: 'varchar2', length: 20, nullable: true })
   postalCode: string | null;
 
-  @Column({ name: 'payment_terms', type: 'varchar', length: 50, nullable: true })
+  @Column({ name: 'payment_terms', type: 'varchar2', length: 50, nullable: true })
   paymentTerms: string | null;
 
   @Column({ name: 'lead_time_days', type: 'int', nullable: true })
@@ -51,7 +51,7 @@ export class Supplier {
   @Column({ type: 'decimal', precision: 3, scale: 2, nullable: true })
   rating: number | null;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   notes: string | null;
 
   @Column({ name: 'is_active', default: true })

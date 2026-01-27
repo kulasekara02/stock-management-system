@@ -37,9 +37,9 @@ export class StockTransferItem {
   @Column({ name: 'received_quantity', type: 'decimal', precision: 15, scale: 4, default: 0 })
   receivedQuantity: number;
 
-  @Column({ name: 'batch_number', type: 'varchar', length: 50, nullable: true })
+  @Column({ name: 'batch_number', type: 'varchar2', length: 50, nullable: true })
   batchNumber: string | null;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   notes: string | null;
 }

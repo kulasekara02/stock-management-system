@@ -30,7 +30,7 @@ export class StockAdjustmentItem {
   @Column({ name: 'variance_quantity', type: 'decimal', precision: 15, scale: 4 })
   varianceQuantity: number;
 
-  @Column({ name: 'batch_number', type: 'varchar', length: 50, nullable: true })
+  @Column({ name: 'batch_number', type: 'varchar2', length: 50, nullable: true })
   batchNumber: string | null;
 
   @Column({ name: 'unit_cost', type: 'decimal', precision: 15, scale: 2, default: 0 })
@@ -39,6 +39,6 @@ export class StockAdjustmentItem {
   @Column({ name: 'total_cost', type: 'decimal', precision: 15, scale: 2, default: 0 })
   totalCost: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   notes: string | null;
 }

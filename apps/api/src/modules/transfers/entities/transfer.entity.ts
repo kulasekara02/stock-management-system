@@ -35,7 +35,7 @@ export class StockTransfer {
   @JoinColumn({ name: 'destination_warehouse_id' })
   destinationWarehouse: Warehouse;
 
-  @Column({ type: 'varchar', length: 30, default: 'DRAFT' })
+  @Column({ type: 'varchar2', length: 30, default: 'DRAFT' })
   status: StockTransferStatus;
 
   @Column({ name: 'requested_date', type: 'timestamp' })
@@ -50,22 +50,22 @@ export class StockTransfer {
   @OneToMany(() => StockTransferItem, (item) => item.stockTransfer, { cascade: true })
   items: StockTransferItem[];
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   notes: string | null;
 
   @Column({ name: 'requested_by_id' })
   requestedById: string;
 
-  @Column({ name: 'approved_by_id', nullable: true })
+  @Column({ name: 'approved_by_id', type: 'varchar2', length: 36, nullable: true })
   approvedById: string | null;
 
   @Column({ name: 'approved_at', type: 'timestamp', nullable: true })
   approvedAt: Date | null;
 
-  @Column({ name: 'shipped_by_id', nullable: true })
+  @Column({ name: 'shipped_by_id', type: 'varchar2', length: 36, nullable: true })
   shippedById: string | null;
 
-  @Column({ name: 'received_by_id', nullable: true })
+  @Column({ name: 'received_by_id', type: 'varchar2', length: 36, nullable: true })
   receivedById: string | null;
 
   @CreateDateColumn({ name: 'created_at' })

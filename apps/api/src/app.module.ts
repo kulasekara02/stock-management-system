@@ -42,12 +42,18 @@ import { SettingsModule } from './modules/settings/settings.module';
         host: process.env.DB_HOST || 'localhost',
         port: parseInt(process.env.DB_PORT || '1521', 10),
         serviceName: process.env.DB_SERVICE_NAME || 'FREEPDB1',
-        username: process.env.DB_USERNAME || 'stock_user',
+        username: process.env.DB_USER || process.env.DB_USERNAME || 'stock_user',
         password: process.env.DB_PASSWORD || '',
         synchronize: process.env.NODE_ENV === 'development',
         logging: process.env.NODE_ENV === 'development',
         autoLoadEntities: true,
         poolSize: parseInt(process.env.DB_POOL_MAX || '10', 10),
+        extra: {
+          // Connection timeout settings
+          connectTimeout: 30000,
+          retryAttempts: 5,
+          retryDelay: 3000,
+        },
       }),
     }),
 

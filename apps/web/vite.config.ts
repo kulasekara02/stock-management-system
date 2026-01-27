@@ -13,7 +13,11 @@ export default defineConfig({
       '@store': path.resolve(__dirname, './src/store'),
       '@api': path.resolve(__dirname, './src/api'),
       '@styles': path.resolve(__dirname, './src/styles'),
+      '@stock-management/shared': path.resolve(__dirname, '../../packages/shared/src/index.ts'),
     },
+  },
+  optimizeDeps: {
+    include: ['@stock-management/shared'],
   },
   server: {
     port: 5173,

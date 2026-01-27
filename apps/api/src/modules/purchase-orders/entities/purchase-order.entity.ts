@@ -37,7 +37,7 @@ export class PurchaseOrder {
   warehouse: Warehouse;
 
   @Column({
-    type: 'varchar',
+    type: 'varchar2',
     length: 30,
     default: 'DRAFT',
   })
@@ -64,13 +64,13 @@ export class PurchaseOrder {
   @Column({ name: 'total_amount', type: 'decimal', precision: 15, scale: 2, default: 0 })
   totalAmount: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   notes: string | null;
 
   @Column({ name: 'created_by_id' })
   createdById: string;
 
-  @Column({ name: 'approved_by_id', nullable: true })
+  @Column({ name: 'approved_by_id', type: 'varchar2', length: 36, nullable: true })
   approvedById: string | null;
 
   @Column({ name: 'approved_at', type: 'timestamp', nullable: true })

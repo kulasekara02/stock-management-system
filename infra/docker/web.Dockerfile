@@ -5,13 +5,14 @@ RUN corepack enable && corepack prepare pnpm@latest --activate
 
 WORKDIR /app
 
-# Copy workspace files
-COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
-COPY packages/shared/package.json ./packages/shared/
+# Copy all workspace files
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json ./
+COPY packages ./packages
+COPY apps/web ./apps/web
 
 # Install dependencies
 FROM base AS deps
-RUN pnpm install --frozen-lockfile --prod=false
+RUN pnpm install --frozen-lockfile
 
 # Build stage
 FROM deps AS builder
@@ -19,14 +20,8 @@ FROM deps AS builder
 ARG VITE_API_URL
 ENV VITE_API_URL=$VITE_API_URL
 
-COPY packages/shared ./packages/shared
-COPY apps/web ./apps/web
-
-WORKDIR /app/packages/shared
-RUN pnpm build
-
-WORKDIR /app/apps/web
-RUN pnpm build
+RUN pnpm exec tsc --project packages/shared/tsconfig.json
+RUN cd apps/web && pnpm build
 
 # Production stage - using nginx
 FROM nginx:alpine AS runner

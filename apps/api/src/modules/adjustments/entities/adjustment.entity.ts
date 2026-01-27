@@ -21,13 +21,13 @@ export class StockAdjustment {
   @JoinColumn({ name: 'warehouse_id' })
   warehouse: Warehouse;
 
-  @Column({ type: 'varchar', length: 20, default: 'DRAFT' })
+  @Column({ type: 'varchar2', length: 20, default: 'DRAFT' })
   status: StockAdjustmentStatus;
 
-  @Column({ type: 'varchar', length: 20, nullable: true })
+  @Column({ type: 'varchar2', length: 20, nullable: true })
   type: StockAdjustmentType;
 
-  @Column({ type: 'varchar', length: 30 })
+  @Column({ type: 'varchar2', length: 30 })
   reason: StockAdjustmentReason;
 
   @Column({ name: 'adjustment_date', type: 'timestamp' })
@@ -36,13 +36,13 @@ export class StockAdjustment {
   @OneToMany(() => StockAdjustmentItem, (item) => item.stockAdjustment, { cascade: true })
   items: StockAdjustmentItem[];
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   notes: string | null;
 
   @Column({ name: 'created_by_id' })
   createdById: string;
 
-  @Column({ name: 'approved_by_id', nullable: true })
+  @Column({ name: 'approved_by_id', type: 'varchar2', length: 36, nullable: true })
   approvedById: string | null;
 
   @Column({ name: 'approved_at', type: 'timestamp', nullable: true })

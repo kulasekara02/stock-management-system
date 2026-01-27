@@ -5,6 +5,16 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 
+// Initialize Oracle client in thick mode for encrypted connections
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const oracledb = require('oracledb');
+  oracledb.initOracleClient({ libDir: '/opt/oracle/instantclient_23_7' });
+  console.log('Oracle client initialized in thick mode');
+} catch (err: any) {
+  console.log('Oracle thick mode initialization:', err.message || 'skipped');
+}
+
 import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';

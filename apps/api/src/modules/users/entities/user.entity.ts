@@ -11,6 +11,7 @@ import {
 } from 'typeorm';
 
 import { Role } from './role.entity';
+import { UserWarehouse } from './user-warehouse.entity';
 
 @Entity('users')
 export class User {
@@ -32,7 +33,7 @@ export class User {
   @Column({ name: 'last_name', length: 100 })
   lastName: string;
 
-  @Column({ name: 'role_id', nullable: true })
+  @Column({ name: 'role_id', type: 'varchar2', length: 36, nullable: true })
   roleId: string;
 
   @ManyToOne(() => Role, { eager: false })
@@ -45,8 +46,8 @@ export class User {
   @Column({ name: 'last_login_at', type: 'timestamp', nullable: true })
   lastLoginAt: Date | null;
 
-  @OneToMany('UserWarehouse', 'user')
-  warehouses: { userId: string; warehouseId: string; isDefault: boolean }[];
+  @OneToMany(() => UserWarehouse, (userWarehouse) => userWarehouse.user)
+  warehouses: UserWarehouse[];
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

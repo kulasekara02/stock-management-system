@@ -50,13 +50,13 @@ export class StockBatch {
   receivedDate: Date;
 
   @Column({
-    type: 'varchar',
+    type: 'varchar2',
     length: 20,
     default: 'AVAILABLE',
   })
   status: StockBatchStatus;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ type: 'clob', nullable: true })
   notes: string | null;
 
   @CreateDateColumn({ name: 'created_at' })

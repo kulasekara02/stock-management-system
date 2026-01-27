@@ -1,40 +1,70 @@
-FROM node:20-alpine AS base
+FROM node:20-slim AS base
 
-# Install pnpm
+# Install pnpm and required system packages
 RUN corepack enable && corepack prepare pnpm@latest --activate
+
+# Install Oracle Instant Client dependencies
+RUN apt-get update && apt-get install -y \
+    libaio1 \
+    wget \
+    unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Download and install Oracle Instant Client
+RUN mkdir -p /opt/oracle && \
+    cd /opt/oracle && \
+    wget -q https://download.oracle.com/otn_software/linux/instantclient/2370000/instantclient-basiclite-linux.x64-23.7.0.25.01.zip && \
+    unzip instantclient-basiclite-linux.x64-23.7.0.25.01.zip && \
+    rm instantclient-basiclite-linux.x64-23.7.0.25.01.zip && \
+    echo /opt/oracle/instantclient_23_7 > /etc/ld.so.conf.d/oracle-instantclient.conf && \
+    ldconfig
+
+ENV LD_LIBRARY_PATH=/opt/oracle/instantclient_23_7:$LD_LIBRARY_PATH
 
 # Set working directory
 WORKDIR /app
 
-# Copy workspace files
-COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
-COPY packages/shared/package.json ./packages/shared/
+# Copy all workspace files
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json ./
+COPY packages ./packages
+COPY apps/api ./apps/api
 
 # Install dependencies
 FROM base AS deps
-RUN pnpm install --frozen-lockfile --prod=false
+RUN pnpm install --frozen-lockfile
 
 # Build stage
 FROM deps AS builder
-COPY packages/shared ./packages/shared
-COPY apps/api ./apps/api
-
-WORKDIR /app/packages/shared
-RUN pnpm build
-
-WORKDIR /app/apps/api
-RUN pnpm build
+RUN pnpm exec tsc --project packages/shared/tsconfig.json
+RUN cd apps/api && pnpm build
 
 # Production stage
-FROM node:20-alpine AS runner
+FROM node:20-slim AS runner
+
+# Install Oracle Instant Client in runner
+RUN apt-get update && apt-get install -y \
+    libaio1 \
+    wget \
+    unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /opt/oracle && \
+    cd /opt/oracle && \
+    wget -q https://download.oracle.com/otn_software/linux/instantclient/2370000/instantclient-basiclite-linux.x64-23.7.0.25.01.zip && \
+    unzip instantclient-basiclite-linux.x64-23.7.0.25.01.zip && \
+    rm instantclient-basiclite-linux.x64-23.7.0.25.01.zip && \
+    echo /opt/oracle/instantclient_23_7 > /etc/ld.so.conf.d/oracle-instantclient.conf && \
+    ldconfig
+
+ENV LD_LIBRARY_PATH=/opt/oracle/instantclient_23_7:$LD_LIBRARY_PATH
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
 WORKDIR /app
 
 # Create non-root user
-RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nestjs
+RUN groupadd --system --gid 1001 nodejs && \
+    useradd --system --uid 1001 --gid nodejs nestjs
 
 # Copy built application
 COPY --from=builder /app/node_modules ./node_modules
@@ -51,7 +81,7 @@ EXPOSE 3000
 ENV NODE_ENV=production
 ENV PORT=3000
 
-HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=5 \
     CMD wget --no-verbose --tries=1 --spider http://localhost:3000/health || exit 1
 
 CMD ["node", "apps/api/dist/main.js"]
